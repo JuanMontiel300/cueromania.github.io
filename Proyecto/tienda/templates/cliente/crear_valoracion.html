@@ -1,0 +1,70 @@
+{% extends "cliente/cliente.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <!-- Producto info -->
+            <div class="card mb-4">
+                <div class="card-body text-center">
+                    {% if producto.imagen %}
+                        <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" width="180" class="img-fluid mb-3">
+                    {% else %}
+                        <img src="{% static 'img/placeholder.png' %}" alt="{{ producto.nombre }}" width="180" class="img-fluid mb-3">
+                    {% endif %}
+                    <h3 class="fw-bold">{{ producto.nombre }}</h3>
+                    <p class="text-muted">Precio: <span class="text-danger fw-bold">${{ producto.precio }}</span></p>
+                </div>
+            </div>
+
+            <!-- Formulario valoración -->
+            <div class="card shadow">
+                <div class="card-body">
+                    <h4 class="fw-bold mb-4">⭐ Valorar este Producto</h4>
+                    
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">¿Qué puntuación le das?</label>
+                            <select name="valor_puntuacion" class="form-select form-select-lg" required>
+                                <option value="">Selecciona estrellas...</option>
+                                <option value="5">⭐⭐⭐⭐⭐ Excelente</option>
+                                <option value="4">⭐⭐⭐⭐ Muy bueno</option>
+                                <option value="3">⭐⭐⭐ Bueno</option>
+                                <option value="2">⭐⭐ Regular</option>
+                                <option value="1">⭐ Malo</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Tu opinión (Opcional)</label>
+                            <textarea class="form-control" name="comentario" rows="3" placeholder="Escribe tu reseña..."></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Foto del producto (Opcional)</label>
+                            <input type="file" name="foto_valoracion" class="form-control" accept="image/*">
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-dark btn-lg">Enviar Valoración</button>
+                            <a href="{% url 'valoraciones' %}" class="btn btn-outline-secondary">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
